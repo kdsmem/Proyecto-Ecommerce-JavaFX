@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="600" prefWidth="900" style="-fx-background-color: #f8f9fa;"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.ecommerce.controller.ProductoController">
+
+    <!-- Header -->
+    <HBox spacing="10" alignment="CENTER_LEFT" AnchorPane.topAnchor="20" AnchorPane.leftAnchor="20" AnchorPane.rightAnchor="20">
+        <children>
+            <Label text="Gestión de Productos"
+                   style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;">
+                <font>
+                    <Font name="System Bold" size="28"/>
+                </font>
+            </Label>
+        </children>
+    </HBox>
+
+    <!-- Form Section -->
+    <VBox spacing="15" AnchorPane.topAnchor="80" AnchorPane.leftAnchor="50" AnchorPane.rightAnchor="50"
+          style="-fx-background-color: white; -fx-background-radius: 15; -fx-padding: 30; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 2, 0, 0, 1);">
+
+        <HBox spacing="20">
+            <VBox>
+                <Label text="Nombre del Producto"
+                       style="-fx-font-size: 14px; -fx-text-fill: #34495e; -fx-font-weight: bold;">
+                    <font>
+                        <Font name="System" size="14"/>
+                    </font>
+                </Label>
+<TextField fx:id="nombreField"
+                            promptText="Ingrese el nombre del producto"
+                            prefWidth="200"
+                            style="-fx-font-size: 16px; -fx-padding: 12px; -fx-background-radius: 8; -fx-border-color: #ddd; -fx-border-width: 1px;">
+                    <font>
+                        <Font name="System" size="16"/>
+                    </font>
+                </TextField>
+            </VBox>
+
+            <VBox>
+                <Label text="Precio"
+                       style="-fx-font-size: 14px; -fx-text-fill: #34495e; -fx-font-weight: bold;">
+                    <font>
+                        <Font name="System" size="14"/>
+                    </font>
+                </Label>
+<TextField fx:id="precioField"
+                            promptText="Ingrese el precio"
+                            prefWidth="150"
+                            style="-fx-font-size: 16px; -fx-padding: 12px; -fx-background-radius: 8; -fx-border-color: #ddd; -fx-border-width: 1px;">
+                    <font>
+                        <Font name="System" size="16"/>
+                    </font>
+                </TextField>
+            </VBox>
+
+            <VBox>
+                <Label text="Stock"
+                       style="-fx-font-size: 14px; -fx-text-fill: #34495e; -fx-font-weight: bold;">
+                    <font>
+                        <Font name="System" size="14"/>
+                    </font>
+                </Label>
+<TextField fx:id="stockField"
+                            promptText="Ingrese el stock disponible"
+                            prefWidth="150"
+                            style="-fx-font-size: 16px; -fx-padding: 12px; -fx-background-radius: 8; -fx-border-color: #ddd; -fx-border-width: 1px;">
+                    <font>
+                        <Font name="System" size="16"/>
+                    </font>
+                </TextField>
+            </VBox>
+
+            <VBox>
+                <Label text="Categoría"
+                       style="-fx-font-size: 14px; -fx-text-fill: #34495e; -fx-font-weight: bold;">
+                    <font>
+                        <Font name="System" size="14"/>
+                    </font>
+                </Label>
+<TextField fx:id="categoriaField"
+                            promptText="Ingrese la categoría"
+                            prefWidth="150"
+                            style="-fx-font-size: 16px; -fx-padding: 12px; -fx-background-radius: 8; -fx-border-color: #ddd; -fx-border-width: 1px;">
+                    <font>
+                        <Font name="System" size="16"/>
+                    </font>
+                </TextField>
+            </VBox>
+        </HBox>
+
+        <Button text="➕ Agregar Producto"
+                fx:id="addProductButton"
+                onAction="#guardarProducto"
+                prefWidth="300"
+                prefHeight="50"
+                style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-background-color: #27ae60; -fx-text-fill: white; -fx-background-radius: 8; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 2, 0, 0, 1);">
+            <font>
+                <Font name="System Bold" size="16"/>
+            </font>
+        </Button>
+
+        <Label fx:id="estadoLabel"
+               text="Listo para cargar productos"
+               style="-fx-font-size: 14px; -fx-padding: 10;">
+            <font>
+                <Font name="System" size="14"/>
+            </font>
+        </Label>
+    </VBox>
+
+    <!-- Table Section -->
+    <TableView fx:id="tablaProductos"
+               prefHeight="300"
+               AnchorPane.topAnchor="280"
+               AnchorPane.leftAnchor="50"
+               AnchorPane.rightAnchor="50"
+               style="-fx-background-color: white; -fx-background-radius: 10; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 2, 0, 0, 1);">
+
+        <columns>
+            <TableColumn fx:id="colId"
+                         text="ID"
+                         prefWidth="50"/>
+            <TableColumn fx:id="colNombre"
+                         text="Nombre del Producto"
+                         prefWidth="200"/>
+            <TableColumn fx:id="colPrecio"
+                         text="Precio"
+                         prefWidth="100"/>
+            <TableColumn fx:id="colStock"
+                         text="Stock"
+                         prefWidth="80"/>
+            <TableColumn fx:id="colCategoria"
+                         text="Categoría"
+                         prefWidth="120"/>
+            <TableColumn fx:id="colAcciones"
+                         text="Acciones"
+                         prefWidth="150"/>
+        </columns>
+    </TableView>
+
+    <!-- Footer -->
+    <Label text="© 2026 E-Commerce App - Sistema de Gestión de Productos"
+           AnchorPane.bottomAnchor="20"
+           AnchorPane.leftAnchor="0"
+           AnchorPane.rightAnchor="0"
+           alignment="CENTER"
+           style="-fx-font-size: 12px; -fx-text-fill: #7f8c8d;">
+        <font>
+            <Font name="System" size="12"/>
+        </font>
+    </Label>
+</AnchorPane>

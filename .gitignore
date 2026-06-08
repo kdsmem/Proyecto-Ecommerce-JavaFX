@@ -1,0 +1,8 @@
+target/
+bin/
+.vscode/
+.settings/
+.project
+.classpath
+*.log
+.DS_Store

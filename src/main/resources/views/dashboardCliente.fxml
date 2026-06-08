@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.geometry.Pos?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefWidth="1000"
+            prefHeight="650"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.ecommerce.controller.DashboardClienteController"
+            style="-fx-background-color: #f4f6f9;">
+
+    <!-- SIDEBAR -->
+    <VBox prefWidth="240"
+          prefHeight="650"
+          spacing="15"
+          AnchorPane.leftAnchor="0"
+          AnchorPane.topAnchor="0"
+          AnchorPane.bottomAnchor="0"
+          style="-fx-background-color: linear-gradient(to bottom, #1e3c72, #2a5298);
+                 -fx-padding: 25;">
+
+        <!-- LOGO -->
+        <Label text="Mi Tienda"
+               style="-fx-text-fill: white;
+                      -fx-font-size: 28px;
+                      -fx-font-weight: bold;">
+            <font>
+                <Font size="28"/>
+            </font>
+        </Label>
+
+        <Label text="Panel Cliente"
+               style="-fx-text-fill: rgba(255,255,255,0.7);
+                      -fx-font-size: 14px;"/>
+
+        <Separator style="-fx-background-color: rgba(255,255,255,0.2);"/>
+
+        <!-- BOTONES -->
+        <Button text="Inicio"
+                prefWidth="190"
+                prefHeight="45"
+                style="-fx-background-color: #ffffff22;
+                       -fx-text-fill: white;
+                       -fx-font-size: 15px;
+                       -fx-font-weight: bold;
+                       -fx-background-radius: 10;"
+                onAction="#abrirDashboard"/>
+
+        <Button text="Productos"
+                prefWidth="190"
+                prefHeight="45"
+                style="-fx-background-color: transparent;
+                       -fx-text-fill: white;
+                       -fx-font-size: 15px;
+                       -fx-background-radius: 10;"
+                onAction="#abrirProductos"/>
+
+        <Button text="Carrito"
+                prefWidth="190"
+                prefHeight="45"
+                style="-fx-background-color: transparent;
+                       -fx-text-fill: white;
+                       -fx-font-size: 15px;
+                       -fx-background-radius: 10;"
+                onAction="#abrirCarrito"/>
+
+        <Button text="Mis Pedidos"
+                prefWidth="190"
+                prefHeight="45"
+                style="-fx-background-color: transparent;
+                       -fx-text-fill: white;
+                       -fx-font-size: 15px;
+                       -fx-background-radius: 10;"
+                onAction="#abrirPedidos"/>
+
+        <VBox VBox.vgrow="ALWAYS"/>
+
+        <Button text="Cerrar Sesión"
+                prefWidth="190"
+                prefHeight="45"
+                style="-fx-background-color: #ff4d4d;
+                       -fx-text-fill: white;
+                       -fx-font-size: 15px;
+                       -fx-font-weight: bold;
+                       -fx-background-radius: 10;"
+                onAction="#cerrarSesion"/>
+    </VBox>
+
+    <!-- HEADER -->
+    <HBox alignment="CENTER_LEFT"
+          spacing="20"
+          AnchorPane.topAnchor="0"
+          AnchorPane.leftAnchor="240"
+          AnchorPane.rightAnchor="0"
+          prefHeight="80"
+          style="-fx-background-color: white;
+                 -fx-padding: 20;
+                 -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 10, 0, 0, 2);">
+
+        <Label text="Dashboard Cliente"
+               style="-fx-font-size: 28px;
+                      -fx-font-weight: bold;
+                      -fx-text-fill: #2c3e50;"/>
+    </HBox>
+
+    <!-- MAIN CONTENT -->
+    <VBox spacing="25"
+          AnchorPane.topAnchor="100"
+          AnchorPane.leftAnchor="270"
+          AnchorPane.rightAnchor="30"
+          AnchorPane.bottomAnchor="30">
+
+        <!-- CARDS -->
+        <HBox spacing="20">
+
+            <!-- CARD Productos -->
+            <VBox prefWidth="200"
+                  prefHeight="120"
+                  alignment="CENTER_LEFT"
+                  spacing="10"
+                  style="-fx-background-color: white;
+                         -fx-background-radius: 15;
+                         -fx-padding: 20;
+                         -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 10, 0, 0, 3);">
+
+                <Label text="Productos"
+                       style="-fx-font-size: 16px;
+                              -fx-text-fill: #7f8c8d;"/>
+
+                <Label fx:id="productosCountLabel"
+                       text="0"
+                       style="-fx-font-size: 34px;
+                              -fx-font-weight: bold;
+                              -fx-text-fill: #2575fc;"/>
+            </VBox>
+
+            <!-- CARD Pedidos -->
+            <VBox prefWidth="200"
+                  prefHeight="120"
+                  alignment="CENTER_LEFT"
+                  spacing="10"
+                  style="-fx-background-color: white;
+                         -fx-background-radius: 15;
+                         -fx-padding: 20;
+                         -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 10, 0, 0, 3);">
+
+                <Label text="Mis Pedidos"
+                       style="-fx-font-size: 16px;
+                              -fx-text-fill: #7f8c8d;"/>
+
+                <Label fx:id="pedidosCountLabel"
+                       text="0"
+                       style="-fx-font-size: 34px;
+                              -fx-font-weight: bold;
+                              -fx-text-fill: #27ae60;"/>
+            </VBox>
+
+            <!-- CARD Ventas -->
+            <VBox prefWidth="200"
+                  prefHeight="120"
+                  alignment="CENTER_LEFT"
+                  spacing="10"
+                  style="-fx-background-color: white;
+                         -fx-background-radius: 15;
+                         -fx-padding: 20;
+                         -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 10, 0, 0, 3);">
+
+                <Label text="Total Gastado"
+                       style="-fx-font-size: 16px;
+                              -fx-text-fill: #7f8c8d;"/>
+
+                <Label fx:id="ventasCountLabel"
+                       text="\$0.00"
+                       style="-fx-font-size: 34px;
+                              -fx-font-weight: bold;
+                              -fx-text-fill: #e74c3c;"/>
+            </VBox>
+        </HBox>
+
+        <!-- PANEL PRINCIPAL -->
+        <VBox spacing="15"
+              style="-fx-background-color: white;
+                     -fx-background-radius: 15;
+                     -fx-padding: 25;
+                     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 10, 0, 0, 3);">
+
+            <Label fx:id="welcomeLabel"
+                   text="Bienvenido"
+                   style="-fx-font-size: 24px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: #2c3e50;"/>
+
+            <Label text="Desde este panel podrás ver productos, realizar pedidos y consultar tu historial."
+                   wrapText="true"
+                   style="-fx-font-size: 15px;
+                          -fx-text-fill: #7f8c8d;"/>
+        </VBox>
+
+        <!-- TABLA DE PEDIDOS RECIENTES -->
+        <VBox spacing="15"
+              style="-fx-background-color: white;
+                     -fx-background-radius: 15;
+                     -fx-padding: 25;
+                     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 10, 0, 0, 3);">
+
+            <Label text="Mis Últimos Pedidos"
+                   style="-fx-font-size: 20px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: #2c3e50;"/>
+
+            <TableView fx:id="recentPedidosTable"
+                       prefHeight="200">
+                <columns>
+                    <TableColumn fx:id="colPedidoId" text="ID Pedido" prefWidth="80"/>
+                    <TableColumn fx:id="colPedidoFecha" text="Fecha" prefWidth="180"/>
+                    <TableColumn fx:id="colPedidoTotal" text="Total" prefWidth="120"/>
+                    <TableColumn fx:id="colPedidoEstado" text="Estado" prefWidth="120"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </VBox>
+</AnchorPane>

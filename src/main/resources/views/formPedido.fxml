@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.geometry.Pos?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefWidth="800"
+            prefHeight="600"
+            style="-fx-background-color: linear-gradient(to bottom right, #6a11cb, #2575fc);"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.ecommerce.controller.FormPedidoController">
+
+    <!-- Header -->
+    <VBox spacing="15"
+          alignment="CENTER"
+          AnchorPane.topAnchor="30"
+          AnchorPane.leftAnchor="0"
+          AnchorPane.rightAnchor="0">
+
+        <Label text="E-Commerce"
+               style="-fx-font-size: 28px;
+                      -fx-font-weight: bold;
+                      -fx-text-fill: white;">
+            <font>
+                <Font size="28"/>
+            </font>
+        </Label>
+
+        <Label text="Crear Nuevo Pedido"
+               style="-fx-font-size: 18px;
+                      -fx-text-fill: rgba(255,255,255,0.8);">
+            <font>
+                <Font size="18"/>
+            </font>
+        </Label>
+    </VBox>
+
+    <!-- Contenido principal -->
+    <VBox spacing="20"
+          alignment="CENTER"
+          AnchorPane.topAnchor="100"
+          AnchorPane.leftAnchor="50"
+          AnchorPane.rightAnchor="50"
+          AnchorPane.bottomAnchor="50"
+          style="-fx-background-color: rgba(255,255,255,0.95);
+                 -fx-background-radius: 15;
+                 -fx-padding: 30;">
+
+        <padding>
+            <Insets top="20"
+                    right="25"
+                    bottom="20"
+                    left="25"/>
+        </padding>
+
+        <!-- Información del pedido -->
+        <Label text="Información del Pedido"
+               style="-fx-font-size: 18px;
+                      -fx-font-weight: bold;
+                      -fx-text-fill: #2c3e50;"/>
+
+        <!-- Cliente (Usuario actual) -->
+        <HBox spacing="15">
+            <Label text="Cliente:"
+                   style="-fx-font-size: 14px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: #2c3e50;
+                          -fx-pref-width: 100;">
+            </Label>
+            <Label fx:id="clienteLabel"
+                   text="Cliente Actual"
+                   style="-fx-font-size: 14px;
+                          -fx-text-fill: #34495e;">
+            </Label>
+        </HBox>
+
+        <HBox spacing="15">
+            <Label text="Fecha:"
+                   style="-fx-font-size: 14px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: #2c3e50;
+                          -fx-pref-width: 100;">
+            </Label>
+            <Label fx:id="fechaLabel"
+                   style="-fx-font-size: 14px;
+                          -fx-text-fill: #34495e;">
+            </Label>
+        </HBox>
+
+        <!-- Separador -->
+        <Separator style="-fx-background-color: #ecf0f1;"/>
+
+        <!-- Lista de productos para agregar -->
+        <Label text="Agregar Productos al Pedido"
+               style="-fx-font-size: 16px;
+                      -fx-font-weight: bold;
+                      -fx-text-fill: #2c3e50;"/>
+
+        <HBox spacing="10">
+            <TextField fx:id="productoSearchField"
+                       promptText="Buscar producto..."
+                       prefWidth="250"
+                       style="-fx-font-size: 14px;
+                              -fx-padding: 10;
+                              -fx-background-radius: 5;
+                              -fx-border-radius: 5;
+                              -fx-border-color: #bdc3c7;"/>
+
+            <Button text="Buscar"
+                    fx:id="buscarProductoButton"
+                    prefWidth="80"
+                    prefHeight="35"
+                    style="-fx-font-size: 13px;
+                           -fx-background-color: #3498db;
+                           -fx-text-fill: white;
+                           -fx-background-radius: 5;"
+                    onAction="#buscarProductos"/>
+        </HBox>
+
+        <!-- Tabla de productos disponibles -->
+        <TableView fx:id="productosTable" prefHeight="150">
+            <columns>
+                <TableColumn fx:id="colProductoNombre" text="Producto" prefWidth="200">
+                    <cellValueFactory>
+                        <PropertyValueFactory property="nombre" />
+                    </cellValueFactory>
+                </TableColumn>
+                <TableColumn fx:id="colProductoPrecio" text="Precio" prefWidth="80">
+                    <cellValueFactory>
+                        <PropertyValueFactory property="precio" />
+                    </cellValueFactory>
+                </TableColumn>
+                <TableColumn fx:id="colProductoStock" text="Stock" prefWidth="60">
+                    <cellValueFactory>
+                        <PropertyValueFactory property="stock" />
+                    </cellValueFactory>
+                </TableColumn>
+                <TableColumn fx:id="colProductoAccion" text="Agregar" prefWidth="80"/>
+            </columns>
+        </TableView>
+
+        <!-- Detalles del pedido actual -->
+        <Label text="Detalles del Pedido"
+               style="-fx-font-size: 16px;
+                      -fx-font-weight: bold;
+                      -fx-text-fill: #2c3e50;"/>
+
+        <TableView fx:id="detallesTable" prefHeight="120">
+            <columns>
+                <TableColumn fx:id="colDetalleProducto" text="Producto" prefWidth="150">
+                    <cellValueFactory>
+                        <PropertyValueFactory property="productoNombre" />
+                    </cellValueFactory>
+                </TableColumn>
+                <TableColumn fx:id="colDetalleCantidad" text="Cantidad" prefWidth="80">
+                    <cellValueFactory>
+                        <PropertyValueFactory property="cantidad" />
+                    </cellValueFactory>
+                </TableColumn>
+                <TableColumn fx:id="colDetallePrecio" text="Precio Unitario" prefWidth="100">
+                    <cellValueFactory>
+                        <PropertyValueFactory property="precioUnitario" />
+                    </cellValueFactory>
+                </TableColumn>
+                <TableColumn fx:id="colDetalleSubtotal" text="Subtotal" prefWidth="80">
+                    <cellValueFactory>
+                        <PropertyValueFactory property="subtotal" />
+                    </cellValueFactory>
+                </TableColumn>
+                <TableColumn fx:id="colDetalleAccion" text="Accion" prefWidth="60"/>
+            </columns>
+        </TableView>
+
+        <!-- Totales -->
+        <HBox spacing="20" alignment="CENTER_RIGHT">
+            <VBox alignment="TOP_RIGHT">
+                <Label text="Subtotal:"
+                       style="-fx-font-size: 14px;
+                              -fx-font-weight: bold;
+                              -fx-text-fill: #2c3e50;"/>
+                <Label fx:id="subtotalLabel"
+                       text="\$0.00"
+                       style="-fx-font-size: 14px;
+                              -fx-text-fill: #2c3e50;"/>
+            </VBox>
+
+            <VBox alignment="TOP_RIGHT" spacing="5">
+                <Label text="Impuestos (16%):"
+                       style="-fx-font-size: 14px;
+                              -fx-font-weight: bold;
+                              -fx-text-fill: #2c3e50;"/>
+                <Label fx:id="impuestosLabel"
+                       text="\$0.00"
+                       style="-fx-font-size: 14px;
+                              -fx-text-fill: #2c3e50;"/>
+            </VBox>
+
+            <VBox alignment="TOP_RIGHT" spacing="5">
+                <Label text="TOTAL:"
+                       style="-fx-font-size: 18px;
+                              -fx-font-weight: bold;
+                              -fx-text-fill: #e74c3c;">
+                </Label>
+                <Label fx:id="totalLabel"
+                       text="\$0.00"
+                       style="-fx-font-size: 18px;
+                              -fx-font-weight: bold;
+                              -fx-text-fill: #e74c3c;">
+                </Label>
+            </VBox>
+        </HBox>
+
+        <!-- Botones de acción -->
+        <HBox spacing="15" alignment="CENTER" prefHeight="50">
+            <Button text="Cancelar"
+                    fx:id="cancelarButton"
+                    prefWidth="100"
+                    prefHeight="40"
+                    style="-fx-font-size: 14px;
+                           -fx-background-color: #95a5a6;
+                           -fx-text-fill: white;
+                           -fx-background-radius: 5;"
+                    onAction="#handleCancelar"/>
+
+            <Button text="Crear Pedido"
+                    fx:id="crearPedidoButton"
+                    prefWidth="120"
+                    prefHeight="40"
+                    style="-fx-font-size: 14px;
+                           -fx-font-weight: bold;
+                           -fx-background-color: #27ae60;
+                           -fx-text-fill: white;
+                           -fx-background-radius: 5;"
+                    onAction="#handleCrearPedido"/>
+        </HBox>
+
+    </VBox>
+</AnchorPane>

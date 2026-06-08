@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="600" prefWidth="850" style="-fx-background-color: #f4f6f9;"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.ecommerce.controller.CarritoController">
+
+    <VBox spacing="15" AnchorPane.topAnchor="15" AnchorPane.leftAnchor="15" AnchorPane.rightAnchor="15" AnchorPane.bottomAnchor="15">
+
+        <!-- Header -->
+        <Label text="Carrito de Compras" style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;">
+            <font>
+                <Font size="26"/>
+            </font>
+        </Label>
+
+        <!-- Productos Disponibles -->
+        <Label text="Productos Disponibles" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #34495e;"/>
+
+        <HBox spacing="10">
+            <TextField fx:id="searchField"
+                       promptText="Buscar producto..."
+                       prefWidth="250"
+                       prefHeight="35"
+                       style="-fx-font-size: 14px; -fx-padding: 10; -fx-background-radius: 5; -fx-border-radius: 5; -fx-border-color: #bdc3c7;"/>
+            <Button text="Buscar"
+                    fx:id="buscarButton"
+                    onAction="#buscarProductos"
+                    prefWidth="80"
+                    prefHeight="35"
+                    style="-fx-font-size: 13px; -fx-background-color: #3498db; -fx-text-fill: white; -fx-background-radius: 5;"/>
+        </HBox>
+
+        <TableView fx:id="tablaProductos" prefHeight="150" style="-fx-background-color: white; -fx-background-radius: 10;">
+            <columns>
+                <TableColumn fx:id="colProdId" text="ID" prefWidth="40"/>
+                <TableColumn fx:id="colProdNombre" text="Producto" prefWidth="200"/>
+                <TableColumn fx:id="colProdPrecio" text="Precio" prefWidth="80"/>
+                <TableColumn fx:id="colProdStock" text="Stock" prefWidth="60"/>
+                <TableColumn fx:id="colProdCategoria" text="Categoría" prefWidth="100"/>
+                <TableColumn fx:id="colProdAccion" text="Agregar" prefWidth="100"/>
+            </columns>
+        </TableView>
+
+        <Separator style="-fx-background-color: #bdc3c7;"/>
+
+        <!-- Mi Carrito -->
+        <Label text="Mi Carrito" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #34495e;"/>
+
+        <TableView fx:id="tablaCarrito" prefHeight="150" style="-fx-background-color: white; -fx-background-radius: 10;">
+            <columns>
+                <TableColumn text="Producto" prefWidth="200" fx:id="colProductoNombre"/>
+                <TableColumn text="Precio" prefWidth="100" fx:id="colProductoPrecio"/>
+                <TableColumn text="Cantidad" prefWidth="100" fx:id="colCantidad"/>
+                <TableColumn text="Subtotal" prefWidth="100" fx:id="colSubtotal"/>
+                <TableColumn text="Acciones" prefWidth="150" fx:id="colAcciones"/>
+            </columns>
+        </TableView>
+
+        <!-- Totales -->
+        <HBox spacing="20" alignment="CENTER_RIGHT">
+            <Label text="Total:" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+            <Label fx:id="totalLabel" text="\$0.00" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #e74c3c;"/>
+        </HBox>
+
+        <!-- Acciones -->
+        <HBox spacing="10" alignment="CENTER_RIGHT">
+            <Button text="Vaciar Carrito"
+                    fx:id="vaciarCarritoButton"
+                    onAction="#vaciarCarrito"
+                    prefWidth="120" prefHeight="40"
+                    style="-fx-font-size: 14px; -fx-background-color: #95a5a6; -fx-text-fill: white; -fx-background-radius: 5;"/>
+            <Button text="Crear Pedido"
+                    fx:id="checkoutButton"
+                    onAction="#procederAlPago"
+                    prefWidth="140" prefHeight="40"
+                    style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-background-color: #27ae60; -fx-text-fill: white; -fx-background-radius: 5;"/>
+        </HBox>
+
+    </VBox>
+</AnchorPane>

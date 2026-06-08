@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane prefWidth="800"
+            prefHeight="600"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.ecommerce.controller.ClientesController"
+            style="-fx-background-color: #f4f6f9;">
+
+    <!-- Header -->
+    <HBox spacing="20"
+          alignment="CENTER_LEFT"
+          AnchorPane.topAnchor="0"
+          AnchorPane.leftAnchor="0"
+          AnchorPane.rightAnchor="0"
+          prefHeight="80"
+          style="-fx-background-color: white;
+                 -fx-padding: 20;
+                 -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 10, 0, 0, 2);">
+
+        <Label text="Gestión de Clientes"
+               style="-fx-font-size: 28px;
+                      -fx-font-weight: bold;
+                      -fx-text-fill: #2c3e50;"/>
+    </HBox>
+
+    <!-- CONTENIDO -->
+    <VBox spacing="25"
+          AnchorPane.topAnchor="100"
+          AnchorPane.leftAnchor="30"
+          AnchorPane.rightAnchor="30"
+          AnchorPane.bottomAnchor="30">
+
+        <!-- BUSQUEDA -->
+        <HBox spacing="10">
+            <TextField fx:id="searchField"
+                       promptText="Buscar clientes..."
+                       prefWidth="300"
+                       style="-fx-font-size: 15px;
+                              -fx-padding: 12;
+                              -fx-background-radius: 8;
+                              -fx-border-radius: 8;
+                              -fx-border-color: #dcdcdc;"/>
+
+            <Button fx:id="buscarButton"
+                    text="Buscar"
+                    prefWidth="100"
+                    prefHeight="40"
+                    style="-fx-font-size: 14px;
+                           -fx-background-color: #2575fc;
+                           -fx-text-fill: white;
+                           -fx-background-radius: 8;"
+                    onAction="#buscarClientes"/>
+
+            <Button fx:id="nuevoClienteButton"
+                    text="Nuevo Cliente"
+                    prefWidth="120"
+                    prefHeight="40"
+                    style="-fx-font-size: 14px;
+                           -fx-background-color: #27ae60;
+                           -fx-text-fill: white;
+                           -fx-background-radius: 8;"
+                    onAction="#nuevoCliente"/>
+        </HBox>
+
+         <!-- TABLA -->
+         <TableView fx:id="tablaClientes" prefWidth="740" prefHeight="400">
+            <columns>
+                 <TableColumn fx:id="colId" text="ID" prefWidth="50">
+                     <cellValueFactory>
+                         <PropertyValueFactory property="id" />
+                     </cellValueFactory>
+                 </TableColumn>
+                 <TableColumn fx:id="colNombre" text="Nombre" prefWidth="150">
+                     <cellValueFactory>
+                         <PropertyValueFactory property="nombre" />
+                     </cellValueFactory>
+                 </TableColumn>
+                 <TableColumn fx:id="colEmail" text="Email" prefWidth="200">
+                     <cellValueFactory>
+                         <PropertyValueFactory property="email" />
+                     </cellValueFactory>
+                 </TableColumn>
+                 <TableColumn fx:id="colTelefono" text="Teléfono" prefWidth="120">
+                     <cellValueFactory>
+                         <PropertyValueFactory property="telefono" />
+                     </cellValueFactory>
+                 </TableColumn>
+                 <TableColumn fx:id="colDireccion" text="Dirección" prefWidth="200">
+                     <cellValueFactory>
+                         <PropertyValueFactory property="direccion" />
+                     </cellValueFactory>
+                 </TableColumn>
+                 <TableColumn fx:id="colAcciones" text="Acciones" prefWidth="150" />
+            </columns>
+        </TableView>
+
+        <!-- PAGINACION -->
+        <HBox spacing="10" alignment="CENTER">
+            <Button fx:id="anteriorButton"
+                    text="Anterior"
+                    prefWidth="100"
+                    prefHeight="35"
+                    style="-fx-font-size: 14px;
+                           -fx-background-color: #95a5a6;
+                           -fx-text-fill: white;
+                           -fx-background-radius: 5;"
+                    onAction="#paginaAnterior"/>
+            <Label fx:id="paginaLabel"
+                   text="Página 1 de 5"
+                   style="-fx-font-size: 14px;
+                          -fx-text-fill: #7f8c8d;"/>
+            <Button fx:id="siguienteButton"
+                    text="Siguiente"
+                    prefWidth="100"
+                    prefHeight="35"
+                    style="-fx-font-size: 14px;
+                           -fx-background-color: #95a5a6;
+                           -fx-text-fill: white;
+                           -fx-background-radius: 5;"
+                    onAction="#paginaSiguiente"/>
+        </HBox>
+    </VBox>
+</AnchorPane>

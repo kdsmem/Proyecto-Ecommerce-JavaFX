@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane prefWidth="800" prefHeight="600"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.ecommerce.controller.ReportesController"
+            style="-fx-background-color: #f4f6f9;">
+
+    <!-- Header -->
+    <HBox spacing="20" alignment="CENTER_LEFT"
+          AnchorPane.topAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0"
+          prefHeight="80"
+          style="-fx-background-color: white; -fx-padding: 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 10, 0, 0, 2);">
+        <Label text="Reportes y Estadísticas"
+               style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+    </HBox>
+
+    <!-- CONTENIDO -->
+    <VBox spacing="25"
+          AnchorPane.topAnchor="100" AnchorPane.leftAnchor="30" AnchorPane.rightAnchor="30" AnchorPane.bottomAnchor="30">
+
+        <!-- RESUMEN -->
+        <HBox spacing="20">
+            <VBox prefWidth="180" alignment="CENTER_LEFT" spacing="10"
+                  style="-fx-background-color: white; -fx-background-radius: 15; -fx-padding: 20;">
+                <Label text="Ventas Mensuales"
+                       style="-fx-font-size: 16px; -fx-text-fill: #7f8c8d;"/>
+                <Label fx:id="totalVentasLabel"
+                        text="\$12,450"
+                        style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #27ae60;"/>
+            </VBox>
+
+            <VBox prefWidth="180" alignment="CENTER_LEFT" spacing="10"
+                  style="-fx-background-color: white; -fx-background-radius: 15; -fx-padding: 20;">
+                <Label text="Pedidos Pendientes"
+                       style="-fx-font-size: 16px; -fx-text-fill: #7f8c8d;"/>
+                <Label fx:id="totalPedidosLabel"
+                       text="23"
+                       style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #e74c3c;"/>
+            </VBox>
+
+            <VBox prefWidth="180" alignment="CENTER_LEFT" spacing="10"
+                  style="-fx-background-color: white; -fx-background-radius: 15; -fx-padding: 20;">
+                <Label text="Clientes Nuevos"
+                       style="-fx-font-size: 16px; -fx-text-fill: #7f8c8d;"/>
+                <Label fx:id="promedioTicketLabel"
+                       text="15"
+                       style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #3498db;"/>
+            </VBox>
+        </HBox>
+
+        <!-- GRAFICOS -->
+        <HBox spacing="20">
+            <PieChart fx:id="ventasMensualChart" prefWidth="350" prefHeight="300"/>
+            <VBox prefWidth="350">
+                <Label text="Top 5 Productos Más Vendidos"
+                       style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                <VBox fx:id="topProductosBox" spacing="5">
+                    </VBox>
+            </VBox>
+        </HBox>
+
+        <!-- BOTONES DE ACCION -->
+        <HBox spacing="10" alignment="CENTER">
+            <Button text="Exportar PDF"
+                    prefWidth="120" prefHeight="40"
+                    style="-fx-font-size: 14px; -fx-background-color: #27ae60; -fx-text-fill: white; -fx-background-radius: 8;"/>
+            <Button text="Programar Reporte"
+                    prefWidth="140" prefHeight="40"
+                    style="-fx-font-size: 14px; -fx-background-color: #2980b9; -fx-text-fill: white; -fx-background-radius: 8;"/>
+            <Button fx:id="actualizarButton"
+                    text="Actualizar Datos"
+                    prefWidth="140" prefHeight="40"
+                    style="-fx-font-size: 14px; -fx-background-color: #f39c12; -fx-text-fill: white; -fx-background-radius: 8;"
+                    onAction="#actualizarReportes"/>
+        </HBox>
+    </VBox>
+</AnchorPane>

@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.geometry.Pos?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefWidth="400"
+            prefHeight="500"
+            style="-fx-background-color: linear-gradient(to bottom right, #6a11cb, #2575fc);"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.ecommerce.controller.LoginController">
+
+    <!-- Header -->
+
+    <VBox spacing="15"
+          alignment="CENTER"
+          AnchorPane.topAnchor="50"
+          AnchorPane.leftAnchor="0"
+          AnchorPane.rightAnchor="0">
+
+        <Label text="E-Commerce"
+               style="-fx-font-size: 28px;
+                      -fx-font-weight: bold;
+                      -fx-text-fill: white;">
+
+            <font>
+                <Font size="28"/>
+            </font>
+
+        </Label>
+
+        <Label text="Iniciar Sesión"
+               style="-fx-font-size: 18px;
+                      -fx-text-fill: rgba(255,255,255,0.8);">
+
+            <font>
+                <Font size="18"/>
+            </font>
+
+        </Label>
+
+    </VBox>
+
+    <!-- Formulario -->
+
+    <VBox spacing="15"
+          alignment="CENTER"
+          AnchorPane.bottomAnchor="70"
+          AnchorPane.leftAnchor="40"
+          AnchorPane.rightAnchor="40"
+          style="-fx-background-color: rgba(255,255,255,0.95);
+                 -fx-background-radius: 15;
+                 -fx-padding: 30;">
+
+        <padding>
+            <Insets top="20"
+                    right="25"
+                    bottom="20"
+                    left="25"/>
+        </padding>
+
+        <!-- Email -->
+
+        <Label text="Correo electrónico"
+               style="-fx-font-size: 14px;
+                      -fx-font-weight: bold;
+                      -fx-text-fill: #2c3e50;"/>
+
+        <TextField fx:id="usernameField"
+                   promptText="Ingrese su correo"
+                   prefWidth="300"
+                   style="-fx-font-size: 15px;
+                          -fx-padding: 12;
+                          -fx-background-radius: 8;
+                          -fx-border-radius: 8;
+                          -fx-border-color: #dcdcdc;"/>
+
+        <!-- Password -->
+
+        <Label text="Contraseña"
+               style="-fx-font-size: 14px;
+                      -fx-font-weight: bold;
+                      -fx-text-fill: #2c3e50;"/>
+
+        <PasswordField fx:id="passwordField"
+                       promptText="Ingrese su contraseña"
+                       prefWidth="300"
+                       style="-fx-font-size: 15px;
+                              -fx-padding: 12;
+                              -fx-background-radius: 8;
+                              -fx-border-radius: 8;
+                              -fx-border-color: #dcdcdc;"/>
+
+        <!-- Botón -->
+
+        <Button text="Iniciar Sesión"
+                fx:id="loginButton"
+                onAction="#handleLogin"
+                prefWidth="300"
+                prefHeight="45"
+                style="-fx-font-size: 16px;
+                       -fx-font-weight: bold;
+                       -fx-background-color: #2575fc;
+                       -fx-text-fill: white;
+                       -fx-background-radius: 8;"/>
+
+        <!-- Status -->
+
+        <Label fx:id="statusLabel"
+               style="-fx-text-fill: #e74c3c;
+                      -fx-font-size: 13px;"/>
+
+        <!-- Registro -->
+
+        <HBox spacing="5"
+              alignment="CENTER">
+
+            <Label text="¿No tienes cuenta?"
+                   style="-fx-font-size: 13px;
+                          -fx-text-fill: #7f8c8d;"/>
+
+            <Label text="Regístrate"
+                    style="-fx-font-size: 13px;
+                           -fx-text-fill: #2575fc;
+                           -fx-underline: true;"
+                    onMouseClicked="#handleRegister"/>
+
+        </HBox>
+
+    </VBox>
+
+    <!-- Footer -->
+
+    <VBox alignment="CENTER"
+          AnchorPane.bottomAnchor="20"
+          AnchorPane.leftAnchor="0"
+          AnchorPane.rightAnchor="0">
+
+        <Label text="© 2026 E-Commerce App"
+               style="-fx-font-size: 12px;
+                      -fx-text-fill: rgba(255,255,255,0.7);"/>
+
+    </VBox>
+
+</AnchorPane>
